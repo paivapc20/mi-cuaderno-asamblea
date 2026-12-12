@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi cuaderno de la asamblea</title>
+<meta name="description" content="Cuaderno de notas de la asamblea de circuito 2026-2027: Haz de Jehová tu mayor alegría.">
+<meta name="theme-color" content="#1f3a6e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mi cuaderno">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <div class="topbar__in">
+    <div class="topbar__title">
+      <strong>Mi cuaderno</strong>
+      <span id="progressText">0 de 0 partes</span>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+    <span class="saved" id="savedState" aria-live="polite">Guardado</span>
+    <button class="menu-btn" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-label="Menú">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav class="menu" id="menu" hidden>
+    <button data-act="edit"><b id="editLabel">Editar el programa</b><small>Cambia horas, títulos, preguntas y textos</small></button>
+    <button data-act="export"><b>Guardar copia</b><small>Descarga tus notas en un archivo</small></button>
+    <button data-act="import"><b>Cargar copia</b><small>Recupera notas de un archivo</small></button>
+    <button data-act="print"><b>Imprimir / PDF</b><small>Con tus notas escritas</small></button>
+    <button data-act="restoreText"><b>Restaurar textos originales</b><small>Deshace los cambios del programa</small></button>
+    <button data-act="reset" class="danger"><b>Borrar todas mis notas</b><small>No se puede deshacer</small></button>
+  </nav>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+</header>
+
+<main id="app" aria-live="off"></main>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
